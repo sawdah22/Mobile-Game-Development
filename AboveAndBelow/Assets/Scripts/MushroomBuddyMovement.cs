@@ -19,6 +19,8 @@ public class MushroomBuddyMovement : MonoBehaviour
 
     private Color normalColour;
 
+    private UndergroundTimer undergroundTimer;
+
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -26,6 +28,7 @@ public class MushroomBuddyMovement : MonoBehaviour
         spriteRenderer = GetComponent<SpriteRenderer>();
         normalColour = spriteRenderer.color;
 
+        undergroundTimer = FindFirstObjectByType<UndergroundTimer>();
     }
 
     void Update()
@@ -97,6 +100,11 @@ public class MushroomBuddyMovement : MonoBehaviour
         }
 
         isUnderground = !isUnderground;
+
+        if (undergroundTimer != null)
+        {
+            undergroundTimer.SetUnderground(isUnderground);
+        }
 
         float playerHalfHeight = GetComponent<Collider2D>().bounds.extents.y;
         float distance = playerHalfHeight + 0.1f;
