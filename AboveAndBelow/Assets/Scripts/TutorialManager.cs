@@ -9,6 +9,9 @@ public class TutorialManager : MonoBehaviour
     public GameObject jumpTutorialText;
     public GameObject flipTutorialText;
 
+    public bool isLevel02 = false;
+    public GameObject timerTutorialText;
+
     private int tutorialStep = 0;
 
     public static bool canMove = false;
@@ -23,6 +26,30 @@ public class TutorialManager : MonoBehaviour
         jumpTutorialText.SetActive(false);
         flipTutorialText.SetActive(false);
 
+        if (isLevel02)
+        {
+            tutorialText.SetActive(false);
+            timerTutorialText.SetActive(false);
+
+            if (PlayerPrefs.GetInt("Level02TutorialCompleted", 0) == 0)
+            {
+                canMove = false;
+                canJump = false;
+                canFlip = false;
+
+                timerTutorialText.SetActive(true);
+                StartCoroutine(ShowTutorial());
+            }
+            else
+            {
+                canMove = true;
+                canJump = true;
+                canFlip = true;
+            }
+
+            return;
+        }
+ 
         if (PlayerPrefs.GetInt("TutorialCompleted", 0) == 0)
         {
             canMove = false;
@@ -47,6 +74,21 @@ public class TutorialManager : MonoBehaviour
 
     public void ContinueTutorial()
     {
+        if (isLevel02)
+        {
+            timerTutorialText.SetActive(false);
+            tutorialPanel.SetActive(false);
+
+            canMove = true;
+            canJump = true;
+            canFlip = true;
+
+            PlayerPrefs.SetInt("Level02TutorialCompleted", 1);
+            PlayerPrefs.Save();
+
+            return;
+        }
+
         if (tutorialStep == 0)
         {
             tutorialText.SetActive(false);
@@ -75,6 +117,7 @@ public class TutorialManager : MonoBehaviour
             canMove = true;
             canFlip = true;
             tutorialStep = 6;
+
             PlayerPrefs.SetInt("TutorialCompleted", 1);
             PlayerPrefs.Save();
         }
