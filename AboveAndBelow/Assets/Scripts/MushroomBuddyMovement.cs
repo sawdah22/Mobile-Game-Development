@@ -133,6 +133,8 @@ public class MushroomBuddyMovement : MonoBehaviour
             spriteRenderer.color = normalColour;
         }
             rb.linearVelocity = Vector2.zero;
+
+            MobileHaptics.Vibrate();
     }
 
     void OnDrawGizmosSelected()
