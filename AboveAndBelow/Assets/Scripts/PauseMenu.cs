@@ -13,8 +13,29 @@ public class PauseMenu : MonoBehaviour
         pauseButton.SetActive(true);
     }
 
+    void OnApplicationPause(bool isPaused)
+    {
+        if (isPaused && Time.timeScale > 0f)
+        {
+            PauseGame();
+        }
+    }
+
+    void OnApplicationFocus(bool hasFocus)
+    {
+        if (!hasFocus && Time.timeScale > 0f)
+        {
+            PauseGame();
+        }
+    }
+
     public void PauseGame()
     {
+
+        MobileControls.horizontalInput = 0f;
+        MobileControls.jumpPressed = false;
+        MobileControls.flipPressed = false;
+
         pausePanel.SetActive(true);
         pauseButton.SetActive(false);
         Time.timeScale = 0f;
