@@ -42,6 +42,11 @@ public class UndergroundTimer : MonoBehaviour
         }
     }
 
+    void LateUpdate()
+    {
+        timerText.enabled = Time.timeScale > 0f && pauseButton.activeInHierarchy && !gameOverPanel.activeInHierarchy; 
+    }
+
     public void SetUnderground(bool underground)
     {
         isUnderground = underground;
