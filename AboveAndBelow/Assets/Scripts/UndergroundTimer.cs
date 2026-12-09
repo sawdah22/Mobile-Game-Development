@@ -5,6 +5,13 @@ public class UndergroundTimer : MonoBehaviour
 {
     public float timeLimit = 10f;
     public TMP_Text timerText;
+    public GameObject gameOverPanel;
+
+    public GameObject leftButton;
+    public GameObject rightButton;
+    public GameObject jumpButton;
+    public GameObject flipButton;
+    public GameObject pauseButton;
 
     private float timeRemaining;
     private bool isUnderground = false;
@@ -14,6 +21,8 @@ public class UndergroundTimer : MonoBehaviour
     {
         timeRemaining = timeLimit;
         normalColour = timerText.color;
+        gameOverPanel.SetActive(false);
+
         UpdateTimerText();
     }
 
@@ -28,7 +37,7 @@ public class UndergroundTimer : MonoBehaviour
 
             if (timeRemaining <= 0f)
             {
-                Debug.Log("Game Over!");
+                GameOver();
             }
         }
     }
@@ -50,5 +59,25 @@ public class UndergroundTimer : MonoBehaviour
         {
             timerText.color = normalColour;
         }
+    }
+
+    void GameOver()
+    {
+        isUnderground = false;
+        
+        Time.timeScale = 0f;
+
+        leftButton.SetActive(false);
+        rightButton.SetActive(false);
+        jumpButton.SetActive(false);
+        flipButton.SetActive(false);
+        pauseButton.SetActive(false);
+        timerText.gameObject.SetActive(false);
+
+        MobileControls.horizontalInput = 0f;
+        MobileControls.jumpPressed = false;
+        MobileControls.flipPressed = false;
+
+        gameOverPanel.SetActive(true);
     }
 }
