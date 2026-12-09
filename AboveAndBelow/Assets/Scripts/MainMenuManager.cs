@@ -27,4 +27,13 @@ public class MainMenuManager : MonoBehaviour
     {
         SettingsPanel.SetActive(false);
     }
+
+    public void ResetProgress()
+    {
+        PlayerPrefs.DeleteKey("UnlockedLevel");
+        PlayerPrefs.DeleteKey("TutorialCompleted");
+        PlayerPrefs.Save();
+
+        Debug.Log("Progress Reset!");
+    }
 }
