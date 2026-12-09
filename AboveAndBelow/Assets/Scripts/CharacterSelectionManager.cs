@@ -48,6 +48,21 @@ public class CharacterSelectionManager : MonoBehaviour
         PlayerPrefs.SetInt("SelectedCharacter", selectedCharacter);
         PlayerPrefs.Save();
 
-        SceneManager.LoadScene("Level01");
+        int unlockedLevel = PlayerPrefs.GetInt("UnlockedLevel", 1);
+
+        if (PlayerPrefs.GetInt("TutorialCompleted", 0) == 0)
+        {
+            SceneManager.LoadScene("Level01");
+        }
+       
+        else if (unlockedLevel == 2)
+        {
+             SceneManager.LoadScene("Level02");
+        }
+           
+        else
+        {
+            SceneManager.LoadScene("Level01");
+        }
     }
 }
