@@ -33,7 +33,7 @@ public class MushroomBuddyMovement : MonoBehaviour
 
     void Update()
     {
-        if (!TutorialManager.canMove)
+        if (!TutorialManager.canMove || Time.timeScale == 0f)
         {
             moveInput = 0f;
             MobileControls.horizontalInput = 0f;
